@@ -1,0 +1,307 @@
+/* ==========================================================
+   THEME — change these variables to restyle the whole card.
+   Colors are based on GitHub's Primer palette.
+   ========================================================== */
+:root {
+  --bg-top: #001a33;        /* GitHub dark canvas */
+  --bg-bottom: #003a70;     /* Cambrian-style deep blue */
+  --card-bg: rgba(22, 27, 34, 0.82);
+  --card-border: #30363d;
+  --text: #f0f6fc;
+  --muted: #9198a1;
+  --accent-purple: #a371f7; /* Primer purple */
+  --accent-green: #3fb950;  /* Primer green (contribution graph) */
+  --accent-blue: #4da3ff;   /* Primer blue */
+  --accent-red: #f85149;    /* holiday red */
+  --gold: #f2b705;
+  --font: "Mona Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%) fixed;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 5rem 1rem 7rem;
+  overflow-x: hidden;
+}
+
+#snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- String lights ---------- */
+.lights {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  margin: 0; padding: 0;
+  list-style: none;
+  display: flex;
+  justify-content: space-around;
+  z-index: 2;
+  border-top: 2px solid #30363d;
+}
+.lights li {
+  width: 12px; height: 22px;
+  margin-top: 6px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--bulb);
+  box-shadow: 0 4px 18px 3px var(--bulb);
+  animation: twinkle 1.8s ease-in-out infinite;
+  animation-delay: var(--delay);
+  position: relative;
+}
+.lights li::before {
+  content: "";
+  position: absolute;
+  top: -6px; left: 2px;
+  width: 8px; height: 7px;
+  background: #484f58;
+  border-radius: 2px;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; box-shadow: none; }
+}
+
+/* ---------- Card ---------- */
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(640px, 100%);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 1px rgba(163, 113, 247, 0.15), 0 24px 60px rgba(0, 0, 0, 0.5);
+  animation: float-in 0.9s ease-out both;
+}
+@keyframes float-in {
+  from { opacity: 0; transform: translateY(30px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.brand-name strong { font-weight: 800; }
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.85rem;
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.headline {
+  margin: 0.5rem 0 2rem;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+.headline span { display: block; }
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--accent-purple), var(--accent-blue), var(--accent-green), var(--accent-purple));
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+@keyframes shimmer {
+  to { background-position: 300% 0; }
+}
+
+/* ---------- Gift ---------- */
+.gift {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+  padding: 1rem;
+  border-radius: 12px;
+  animation: wiggle 2.5s ease-in-out infinite;
+}
+.gift:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 4px; }
+
+.gift-lid, .gift-box {
+  display: block;
+  background: var(--accent-red);
+  position: relative;
+}
+.gift-box { width: 110px; height: 80px; border-radius: 0 0 8px 8px; }
+.gift-lid {
+  width: 126px; height: 26px;
+  border-radius: 6px;
+  z-index: 1;
+  transition: transform 0.6s cubic-bezier(.3, 1.6, .5, 1);
+}
+/* ribbon */
+.gift-box::before, .gift-lid::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0; bottom: 0;
+  width: 18px;
+  transform: translateX(-50%);
+  background: var(--gold);
+}
+/* bow */
+.gift-lid::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: -22px;
+  width: 44px; height: 24px;
+  transform: translateX(-50%);
+  border: 6px solid var(--gold);
+  border-radius: 50% 50% 0 0;
+  border-bottom: none;
+}
+.gift-label {
+  margin-top: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+@keyframes wiggle {
+  0%, 80%, 100% { transform: rotate(0); }
+  84% { transform: rotate(-6deg); }
+  88% { transform: rotate(6deg); }
+  92% { transform: rotate(-4deg); }
+  96% { transform: rotate(3deg); }
+}
+
+.gift.open { animation: none; cursor: default; }
+.gift.open .gift-lid { transform: translateY(-50px) rotate(-18deg); }
+.gift.open .gift-label { visibility: hidden; }
+
+/* ---------- Message ---------- */
+.message {
+  animation: reveal 0.7s ease-out both;
+  margin-top: -1rem;
+}
+.message p { font-size: 1.1rem; line-height: 1.6; }
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.stats {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.stats li {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  font-size: 0.95rem;
+  background: rgba(63, 185, 80, 0.1);
+}
+
+.signature { color: var(--accent-purple); font-weight: 600; }
+
+/* ---------- Footer links ---------- */
+.card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+.cta {
+  display: inline-block;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  background: #238636;          /* GitHub primary button green */
+  border: 1px solid rgba(240, 246, 252, 0.1);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.cta:hover { background: #2ea043; }
+.cta-secondary { background: #21262d; border-color: var(--card-border); }
+.cta-secondary:hover { background: #30363d; }
+.cta:focus-visible, .motion-toggle:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+
+/* ---------- Contribution-graph squares ---------- */
+.contrib {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(4, 14px);
+  gap: 4px;
+  padding: 10px;
+  justify-content: center;
+  z-index: 0;
+  opacity: 0.85;
+}
+.contrib span {
+  width: 14px; height: 14px;
+  border-radius: 3px;
+  background: #161b22;
+  transition: background-color 0.8s;
+}
+
+/* ---------- Motion toggle ---------- */
+.motion-toggle {
+  position: fixed;
+  top: 44px; right: 12px;
+  z-index: 3;
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text);
+  background: #21262d;
+  border: 1px solid var(--card-border);
+  border-radius: 6px;
+  padding: 0.35rem 0.7rem;
+  cursor: pointer;
+}
+
+/* Paused / reduced motion: stop every CSS animation */
+body.paused *, body.paused *::before, body.paused *::after {
+  animation-play-state: paused !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .card { padding: 2rem 1.25rem; }
+  .motion-toggle { top: auto; bottom: 90px; }
+}
+
+
+/* ---------- Live IoT sensor readings ---------- */
+.stats li.sensor { font-variant-numeric: tabular-nums; background: rgba(77, 163, 255, 0.12); }
